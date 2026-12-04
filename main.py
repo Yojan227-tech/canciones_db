@@ -12,7 +12,9 @@ def guardar():
         host="localhost", user="root", password="1234", database="canciones_db"
     )
     cur = con.cursor()
-    cur.execute("INSERT INTO canciones (titulo, artista) VALUES (%s, %s)", (d["titulo"], d["artista"]))
+    # VULNERABILIDAD: Inyección SQL por concatenar datos del usuario
+    sql = f"INSERT INTO canciones (titulo, artista) VALUES ('{d['titulo']}', '{d['artista']}')"
+    cur.execute(sql)
     con.commit()
     con.close()
     return {"ok": True}, 201
